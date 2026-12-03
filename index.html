@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TREND ZONE MANAGEMENT</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101522;color:white;font-family:Arial,sans-serif}
+header{background:#17243b;padding:22px;text-align:center}
+header h1{margin:0;color:#65a5ff;letter-spacing:2px}
+header p{color:#bbb;margin-bottom:0}
+main{max-width:650px;margin:25px auto;padding:15px}
+.card{background:#1c2638;padding:20px;border-radius:14px;margin-bottom:18px}
+h2{margin-top:0}
+input,select,button{width:100%;padding:14px;margin:8px 0;border-radius:8px;border:1px solid #45536c;font-size:16px}
+input,select{background:#101522;color:white}
+button{background:#2878e8;color:white;border:0;font-weight:bold}
+button.secondary{background:#35435b}
+.stat{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #39455a}
+.small{color:#aab5c7;font-size:13px}
+.hidden{display:none}
+.green{color:#50d99a}
+.blue{color:#70aaff}
+</style>
+</head>
+<body>
+<header>
+<h1>TREND ZONE</h1>
+<p>STAFF & OWNER MANAGEMENT</p>
+</header>
+<main>
+<section id="login" class="card">
+<h2>Welcome</h2>
+<p class="small">Select your login type</p>
+<select id="role">
+<option value="owner">Owner Login</option>
+<option value="staff">Staff Login</option>
+</select>
+<input id="username" placeholder="Enter your name">
+<input id="password" type="password" placeholder="Enter password">
+<button onclick="login()">LOGIN</button>
+<p class="small">Demo interface only. Secure Firebase login will be connected next.</p>
+</section>
+
+<section id="dashboard" class="hidden">
+<div class="card">
+<h2 id="welcome">Dashboard</h2>
+<div class="stat"><span>Branch</span><b>Medahalli</b></div>
+<div class="stat"><span>Today's sales</span><b id="total">₹0</b></div>
+<div class="stat"><span>Today's incentive</span><b class="green" id="incentive">₹0</b></div>
+<button class="secondary" onclick="logout()">LOG OUT</button>
+</div>
+
+<div id="ownerPanel" class="card hidden">
+<h2>Owner Dashboard</h2>
+<div class="stat"><span>Total staff</span><b>6</b></div>
+<div class="stat"><span>Branch manager</span><b>Vikas</b></div>
+<h3>Staff sales records</h3>
+<div id="records">No sales entered yet.</div>
+</div>
+
+<div id="staffPanel" class="card hidden">
+<h2>Enter Daily Sales</h2>
+<input id="staffName" placeholder="Staff name">
+<input id="sales" type="number" placeholder="Today's sales amount ₹">
+<button onclick="saveSales()">SAVE SALES</button>
+<p class="small">Enter your individual daily sales.</p>
+</div>
+</section>
+</main>
+<script>
+let records=JSON.parse(localStorage.getItem("tz_sales")||"[]");
+let currentRole="";
+function login(){
+ currentRole=document.getElementById("role").value;
+ let name=document.getElementById("username").value.trim();
+ let password=document.getElementById("password").value;
+ if(!name||!password){alert("Enter your name and password");return}
+ document.getElementById("login").classList.add("hidden");
+ document.getElementById("dashboard").classList.remove("hidden");
+ document.getElementById("welcome").textContent="Welcome, "+name;
+ document.getElementById("ownerPanel").classList.toggle("hidden",currentRole!=="owner");
+ document.getElementById("staffPanel").classList.toggle("hidden",currentRole!=="staff");
+ update();
+}
+function saveSales(){
+ let name=document.getElementById("staffName").value.trim();
+ let amount=Number(document.getElementById("sales").value);
+ if(!name||amount<=0){alert("Enter staff name and sales amount");return}
+ let date=new Date().toLocaleDateString("en-IN");
+ records.push({name,amount,date});
+ localStorage.setItem("tz_sales",JSON.stringify(records));
+ document.getElementById("sales").value="";
+ update();
+ alert("Sales saved!");
+}
+function incentive(amount){
+ if(amount>=40000)return 300;
+ if(amount>=30000)return 200;
+ if(amount>=20000)return 100;
+ return 0;
+}
+function update(){
+ let today=new Date().toLocaleDateString("en-IN");
+ let daily=records.filter(r=>r.date===today);
+ let total=daily.reduce((s,r)=>s+r.amount,0);
+ let own=daily.filter(r=>r.name===document.getElementById("username").value.trim());
+ document.getElementById("total").textContent="₹"+total.toLocaleString("en-IN");
+ document.getElementById("incentive").textContent="₹"+own.reduce((s,r)=>s+incentive(r.amount),0);
+ document.getElementById("records").innerHTML=daily.length?daily.map(r=>"<div class='stat'><span>"+r.name+"</span><b>₹"+r.amount.toLocaleString("en-IN")+" | ₹"+incentive(r.amount)+"</b></div>").join(""):"No sales entered yet.";
+}
+function logout(){
+ document.getElementById("dashboard").classList.add("hidden");
+ document.getElementById("login").classList.remove("hidden");
+ document.getElementById("password").value="";
+}
+</script>
+</body>
+</html>
