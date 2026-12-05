@@ -151,7 +151,64 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-console.log("Trend Zone Firebase connected");
+let confirmationResult = null;
+let recaptchaVerifier = null;
+
+document.getElementById("sendOTP").addEventListener("click", async () => {
+  const name = document.getElementById("username").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const status = document.getElementById("otpStatus");
+
+  if (!name || !/^\d{10}$/.test(phone)) {
+    alert("Enter your name and valid 10-digit mobile number");
+    return;
+  }
+
+  try {
+    if (!recaptchaVerifier) {
+      recaptchaVerifier = new RecaptchaVerifier(auth, "recaptcha-container", {
+        size: "normal"
+      });
+    }
+
+    const appVerifier = recaptchaVerifier;
+    confirmationResult = await signInWithPhoneNumber(
+      auth, "+91" + phone, appVerifier
+    );
+
+    status.textContent = "OTP sent successfully!";
+    alert("OTP sent to your mobile number");
+  } catch (error) {
+    status.textContent = error.message;
+    alert("OTP error: " + error.message);
+  }
+});
+
+document.getElementById("verifyOTP").addEventListener("click", async () => {
+  const otp = document.getElementById("otp").value.trim();
+
+  if (!confirmationResult || !otp) {
+    alert("Please request OTP and enter it");
+    return;
+  }
+
+  try {
+    const result = await confirmationResult.confirm(otp);
+    const name = document.getElementById("username").value.trim();
+    const role = document.getElementById("role").value;
+
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("dashboard").classList.remove("hidden");
+    document.getElementById("welcome").textContent = "Welcome, " + name;
+    document.getElementById("ownerPanel").classList.toggle("hidden", role !== "owner");
+    document.getElementById("staffPanel").classList.toggle("hidden", role !== "staff");
+
+    update();
+    alert("Login successful!");
+  } catch (error) {
+    alert("Invalid OTP: " + error.message);
+  }
+});
  </script>
 </body>
 </html>
