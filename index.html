@@ -32,17 +32,32 @@ button.secondary{background:#35435b}
 </header>
 <main>
 <section id="login" class="card">
-<h2>Welcome</h2>
-<p class="small">Select your login type</p>
-<select id="role">
-<option value="owner">Owner Login</option>
-<option value="staff">Staff Login</option>
-</select>
-<input id="username" placeholder="Enter your name">
-<input id="password" type="password" placeholder="Enter password">
-<button onclick="login()">LOGIN</button>
-<p class="small">Demo interface only. Secure Firebase login will be connected next.</p>
+  <h2>Welcome to Trend Zone</h2>
+  <p class="small">STAFF & OWNER LOGIN</p>
+
+  <select id="role">
+    <option value="owner">Owner Login</option>
+    <option value="staff">Staff Login</option>
+  </select>
+
+  <input id="username" placeholder="Enter your name">
+
+  <input id="phone" type="tel"
+    placeholder="Enter mobile number">
+
+  <div id="recaptcha-container"></div>
+
+  <button id="sendOTP">SEND OTP</button>
+
+  <input id="otp" placeholder="Enter OTP">
+
+  <button id="verifyOTP">VERIFY OTP</button>
+
+  <p id="otpStatus" class="small">
+    Secure mobile login
+  </p>
 </section>
+ 
 
 <section id="dashboard" class="hidden">
 <div class="card">
@@ -119,7 +134,7 @@ function logout(){
 </script>
  <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getAuth } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";import { getAuth } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import { getFirestore } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig = {
