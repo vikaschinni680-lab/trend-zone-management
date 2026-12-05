@@ -78,6 +78,12 @@ button.secondary{background:#35435b}
 
 <div id="staffPanel" class="card hidden">
 <h2>Enter Daily Sales</h2>
+  <select id="branch">
+  <option value="Medahalli">Medahalli</option>
+  <option value="Banaswadi">Banaswadi</option>
+  <option value="Nandini Layout">Nandini Layout</option>
+  <option value="BTM Layout">BTM Layout</option>
+  </select>
 <input id="staffName" placeholder="Staff name">
 <input id="sales" type="number" placeholder="Today's sales amount ₹">
 <button onclick="saveSales()">SAVE SALES</button>
@@ -105,7 +111,8 @@ function saveSales(){
  let amount=Number(document.getElementById("sales").value);
  if(!name||amount<=0){alert("Enter staff name and sales amount");return}
  let date=new Date().toLocaleDateString("en-IN");
- records.push({name,amount,date});
+ let branch=document.getElementById("branch").value;
+records.push({name,amount,date,branch});
  localStorage.setItem("tz_sales",JSON.stringify(records));
  document.getElementById("sales").value="";
  update();
