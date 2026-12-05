@@ -117,5 +117,27 @@ function logout(){
  document.getElementById("password").value="";
 }
 </script>
+ <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCgVpJ_LAoqahKVYFBBtT4OY9JRhpB4q_E",
+  authDomain: "trend-zone-update.firebaseapp.com",
+  projectId: "trend-zone-update",
+  storageBucket: "trend-zone-update.firebasestorage.app",
+  messagingSenderId: "956791998804",
+  appId: "1:956791998804:web:3032dff34bde36ed55e0c1",
+  measurementId: "G-QVFWW24LG0"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+console.log("Trend Zone Firebase connected");
+ </script>
 </body>
 </html>
+
