@@ -144,13 +144,17 @@ function update(){
   document.getElementById("total").textContent="₹"+total.toLocaleString("en-IN");
   document.getElementById("incentive").textContent="₹"+own.reduce((s,r)=>s+incentive(r.amount),0);
 
-  document.getElementById("records").innerHTML=daily.length?daily.map(r=>`<div class="stat"><span>${r.name}</span><b>₹${r.amount}</b></div>`).join(""):"No sales entered yet.";
+  document.getElementById("records").innerHTML = daily.length
+  ? daily.map(r => `<div class="stat"><span>${r.name}</span><b>₹${r.amount}</b></div>`).join("")
+  : "No sales entered yet.";
 }
- document.getElementById("dashboard").classList.add("hidden");
- document.getElementById("login").classList.remove("hidden");
- document.getElementById("password").value="";
-}
-</script>
+
+function logout(){
+  document.getElementById("dashboard").classList.add("hidden");
+  document.getElementById("login").classList.remove("hidden");
+  document.getElementById("password").value="";
+
+}</script>
  <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getAuth, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
