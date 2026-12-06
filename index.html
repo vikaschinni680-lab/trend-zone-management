@@ -78,7 +78,7 @@ button.secondary{background:#35435b}
 
 <div id="staffPanel" class="card hidden">
 <h2>Enter Daily Sales</h2>
-  <select id="branch">
+  <select id="branch" onchange="document.getElementById('branchDisplay').textContent=this.value; window.update();">
   <option value="Medahalli">Medahalli</option>
   <option value="Banaswadi">Banaswadi</option>
   <option value="Nandini Layout">Nandini Layout</option>
@@ -215,6 +215,8 @@ document.getElementById("verifyOTP").addEventListener("click", async () => {
     const result = await confirmationResult.confirm(otp);
     const name = document.getElementById("username").value.trim();
     const role = document.getElementById("role").value;
+currentRole = role;
+
 
     document.getElementById("login").classList.add("hidden");
     document.getElementById("dashboard").classList.remove("hidden");
