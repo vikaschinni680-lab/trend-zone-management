@@ -96,6 +96,7 @@ let records=JSON.parse(localStorage.getItem("tz_sales")||"[]");
 let currentRole="";
   document.getElementById("branch").addEventListener("change", function(){
   document.getElementById("branchDisplay").textContent = this.value;
+  update();
 });
 function login(){
  currentRole=document.getElementById("role").value;
