@@ -93,21 +93,21 @@ button.secondary{background:#35435b}
 </main>
 <script>
 let records=JSON.parse(localStorage.getItem("tz_sales")||"[]");
-let currentRole="";
+window.currentRole = "";
   document.getElementById("branch").addEventListener("change", function(){
   document.getElementById("branchDisplay").textContent = this.value;
   update();
 });
 function login(){
- currentRole=document.getElementById("role").value;
+ window.currentRole = document.getElementById("role").value;
  let name=document.getElementById("username").value.trim();
  let password=document.getElementById("password").value;
  if(!name||!password){alert("Enter your name and password");return}
  document.getElementById("login").classList.add("hidden");
  document.getElementById("dashboard").classList.remove("hidden");
  document.getElementById("welcome").textContent="Welcome, "+name;
- document.getElementById("ownerPanel").classList.toggle("hidden",currentRole!=="owner");
- document.getElementById("staffPanel").classList.toggle("hidden",currentRole!=="staff");
+ document.getElementById("ownerPanel").classList.toggle("hidden",window.currentRole!=="owner");
+document.getElementById("staffPanel").classList.toggle("hidden", window.currentRole!=="staff");
  update();
 }
 function saveSales(){
