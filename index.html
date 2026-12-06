@@ -133,7 +133,7 @@ function update(){
   let daily=records.filter(r=>r.date===today);
   let branch=document.getElementById("branch").value;
 
-  if(currentRole==="staff"){
+  if(window.currentRole==="staff"){
     daily=daily.filter(r=>r.branch===branch);
   }
 
@@ -215,7 +215,7 @@ document.getElementById("verifyOTP").addEventListener("click", async () => {
     const result = await confirmationResult.confirm(otp);
     const name = document.getElementById("username").value.trim();
     const role = document.getElementById("role").value;
-currentRole = role;
+window.currentRole = role;
 
 
     document.getElementById("login").classList.add("hidden");
