@@ -86,7 +86,7 @@ button.secondary{background:#35435b}
   </select>
 <input id="staffName" placeholder="Staff name">
 <input id="sales" type="number" placeholder="Today's sales amount ₹">
-<button onclick="saveSales()">SAVE SALES</button>
+<button type="button" onclick="window.saveSales()">SAVE SALES</button>
 <p class="small">Enter your individual daily sales.</p>
 </div>
 </section>
@@ -110,7 +110,7 @@ function login(){
 document.getElementById("staffPanel").classList.toggle("hidden", window.currentRole!=="staff");
  update();
 }
-function saveSales(){
+window.saveSales = function(){
  let name=document.getElementById("staffName").value.trim();
  let amount=Number(document.getElementById("sales").value);
  if(!name||amount<=0){alert("Enter staff name and sales amount");return}
@@ -121,7 +121,7 @@ records.push({name,amount,date,branch});
  document.getElementById("sales").value="";
  update();
  alert("Sales saved!");
-}
+};
 function incentive(amount){
  if(amount>=40000)return 300;
  if(amount>=30000)return 200;
