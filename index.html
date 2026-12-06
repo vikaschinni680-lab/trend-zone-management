@@ -221,7 +221,7 @@ document.getElementById("verifyOTP").addEventListener("click", async () => {
     document.getElementById("ownerPanel").classList.toggle("hidden", role !== "owner");
     document.getElementById("staffPanel").classList.toggle("hidden", role !== "staff");
 
-    update();
+    window.update();
     alert("Login successful!");
   } catch (error) {
     alert("Invalid OTP: " + error.message);
