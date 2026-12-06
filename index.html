@@ -128,15 +128,23 @@ function incentive(amount){
  return 0;
 }
 function update(){
- let today=new Date().toLocaleDateString("en-IN");
- let daily=records.filter(r=>r.date===today);
- let total=daily.reduce((s,r)=>s+r.amount,0);
- let own=daily.filter(r=>r.name===document.getElementById("username").value.trim());
- document.getElementById("total").textContent="₹"+total.toLocaleString("en-IN");
- document.getElementById("incentive").textContent="₹"+own.reduce((s,r)=>s+incentive(r.amount),0);
- document.getElementById("records").innerHTML=daily.length?daily.map(r=>"<div class='stat'><span>"+r.name+"</span><b>₹"+r.amount.toLocaleString("en-IN")+" | ₹"+incentive(r.amount)+"</b></div>").join(""):"No sales entered yet.";
+  let today=new Date().toLocaleDateString("en-IN");
+  let daily=records.filter(r=>r.date===today);
+  let branch=document.getElementById("branch").value;
+
+  if(currentRole==="staff"){
+    daily=daily.filter(r=>r.branch===branch);
+  }
+
+  let total=daily.reduce((s,r)=>s+r.amount,0);
+  let name=document.getElementById("username").value.trim();
+  let own=daily.filter(r=>r.name===name);
+
+  document.getElementById("total").textContent="₹"+total.toLocaleString("en-IN");
+  document.getElementById("incentive").textContent="₹"+own.reduce((s,r)=>s+incentive(r.amount),0);
+
+  document.getElementById("records").innerHTML=daily.length?daily.map(r=>`<div class="stat"><span>${r.name}</span><b>₹${r.amount}</b></div>`).join(""):"No sales entered yet.";
 }
-function logout(){
  document.getElementById("dashboard").classList.add("hidden");
  document.getElementById("login").classList.remove("hidden");
  document.getElementById("password").value="";
